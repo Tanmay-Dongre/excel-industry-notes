@@ -62,3 +62,7 @@ Replaces common nonbreaking spaces and trims ordinary spaces. It does not normal
 Converts numeric text when it follows the current locale's number format. If the source is inconsistent, flag conversion errors for review rather than replacing every error with an empty string.
 
 `=TEXT(A2,"yyyy-mm-dd")` creates formatted **text**, not a date value. Keep the underlying date value and apply a cell number format when you only need a display format. For recurring imports and transformations, prefer Power Query so steps can be refreshed and audited.
+
+## Practice workbooks
+
+Try the [text-cleaning exercise](../assets/external-practice/Exercise_05_Text_Cleaning.xlsx) and [duplicate-audit exercise](../assets/external-practice/Exercise_09_Deduplication.xlsx). Both are third-party MIT-licensed workbooks; see the [source and license notices](../assets/external-practice/README.md). The exercises use fictional practice data.
