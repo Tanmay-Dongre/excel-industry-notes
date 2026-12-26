@@ -17,7 +17,7 @@ PivotTables are useful for quickly grouping and summarizing a clean, tabular sou
 1. Select a cell in the Table and choose **Insert > PivotTable**.
 2. Place the PivotTable on a new worksheet or a clearly separated report area.
 3. Drag `Region` to **Rows**, `OrderDate` to **Columns** (then group by month if appropriate), and `Amount` to **Values**.
-4. Open **Value Field Settings** and verify the calculation is **Sum of Amount**, not Count. A numeric field can show Count when the source contains text or blanks.
+4. Open **Value Field Settings** and verify the calculation is **Sum of Amount**, not Count. A numeric field can default to Count when its source contains non-numeric entries; inspect the field and confirm the intended aggregation.
 5. Format the values (currency, whole number, or percentage) and label units.
 6. Add a filter or slicer only when the audience needs it; test that selections update all intended PivotTables.
 
@@ -54,3 +54,5 @@ Common checks:
 ## Validate before sharing
 
 Compare grand totals with an independent `SUMIFS`/`COUNTIFS` calculation, a source-system control total, or a separately prepared summary. Check the same filter/date scope and confirm that the row count and key uniqueness match expectations. Document the source and last refresh time.
+
+For a guided QA example with a PivotTable exercise and weekly trend, use the [MIT-licensed QA practice workbook](../assets/external-practice/qa-excel-practice.xlsx). Its call-center data is invented; see its [citation and license details](../assets/external-practice/README.md).

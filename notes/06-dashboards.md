@@ -49,3 +49,5 @@ Keep chart colors consistent across pages. Use descriptive titles (“Orders by 
 - Test boundary periods, zero denominators, missing categories, and empty filter results.
 - Verify that refresh updates every visual and that no stale PivotTable/connection remains.
 - Ask a reviewer to reproduce one key metric from the source.
+
+For a larger dashboarding example, explore the [EV charging network workbook](https://github.com/tanushka-kakkar/ev-charging-financial-review-excel/blob/4f0c5553bf131a757b7714ffbff16ddab6ded921/excel/EV_Charging_Network_Dashboard.xlsx). It is MIT-licensed and contains synthetic, deliberately uniform data and planning assumptions—not observed industry results. The [resource page](08-industry-skill-map.md) records the citation and caveats.
