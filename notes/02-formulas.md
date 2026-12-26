@@ -1,365 +1,831 @@
-# 2. Formulas and Functions
+# Formula Notes: Learn One Business Example at a Time
 
-A practical reference for formulas used in reporting, operations, finance, sales, and analysis. Learn the function groups, then practice them against a small Excel Table.
+Each lesson follows the same sequence: **business need -> when to use it -> formula -> how it works -> worksheet picture -> practice**. Every pictured example is an original illustration of the formula applied to sample spreadsheet data. The practice workbook contains a realistic synthetic dataset so you can try the lessons in Excel.
 
-## Formula foundations
+> **Excel version:** XLOOKUP and dynamic-array functions such as FILTER, UNIQUE, SORT, and SORTBY need a recent Excel version (Microsoft 365 or Excel 2021+ for the core functions). Formula separators may be commas or semicolons depending on regional settings.
 
-- A formula starts with `=`. Function arguments are usually separated by commas. Some regional settings use semicolons instead.
-- Use `:` for a range (`A2:A20`), `$` to lock references (`$A$1`), and parentheses to control calculation order.
-- Relative reference `A1` changes when copied; absolute `$A$1` stays fixed; mixed `A$1` locks the row and `$A1` locks the column. Press `F4` while editing a reference to cycle through them.
-- Use Excel Tables (`Ctrl+T`) for expanding data and readable structured references. Example: `Sales[Amount]` refers to the Amount column in the `Sales` table.
-- Text values in criteria need quotes (`"Paid"`); numbers do not (`100`). Text comparison is generally case-insensitive.
-- Avoid hard-coding assumptions in formulas. Store targets, rates, or mappings in cells/tables and reference those cells.
+## Before you start
 
-## Example data used in these notes
+The workbook's main Excel Table is named `Sales`, with columns `OrderID`, `OrderDate`, `Region`, `Rep`, `ProductID`, `Product`, `Category`, `Units`, `UnitPrice`, `Amount`, `Status`, `Customer`, `DeliveryDate`, `UnitCost`, and `GrossProfit`. Reference tables are named `Products`, `Team`, `Targets`, `Commission`, `Holidays`, and `History`.
 
-Assume an Excel Table named `Sales` has columns `OrderID`, `Date`, `Region`, `Rep`, `Product`, `Units`, `Amount`, and `Status`. A second table named `Products` has `ProductID`, `Product`, and `Category` columns. Replace these names with your own table/column names.
+When a formula uses `[@Amount]`, it means the Amount in the current row of an Excel Table. `H2` and `H3` mean ordinary worksheet cells holding a user selection or date.
 
-## 1. Everyday totals and statistics
+## Lesson map
+- [Totals](#totals)
+- [Conditional totals](#conditional-totals)
+- [Logic](#logic)
+- [Lookups](#lookups)
+- [Dynamic arrays](#dynamic-arrays)
+- [Text](#text)
+- [Dates](#dates)
+- [Finance](#finance)
+- [Numbers](#numbers)
+- [Analysis](#analysis)
+- [Error checks](#error-checks)
 
-| Function | What it does | Example |
-|---|---|---|
-| `SUM` | Adds numbers | `=SUM(Sales[Amount])` |
-| `AVERAGE` | Arithmetic mean | `=AVERAGE(Sales[Amount])` |
-| `MEDIAN` | Middle value, less affected by extremes | `=MEDIAN(Sales[Amount])` |
-| `MIN` / `MAX` | Smallest / largest value | `=MAX(Sales[Amount])` |
-| `COUNT` | Counts numeric cells | `=COUNT(Sales[Amount])` |
-| `COUNTA` | Counts non-empty cells | `=COUNTA(Sales[OrderID])` |
-| `COUNTBLANK` | Counts blank cells | `=COUNTBLANK(Sales[Rep])` |
-| `SUBTOTAL` | Calculates visible/filtered rows depending on function number | `=SUBTOTAL(109,Sales[Amount])` |
+---
 
-`SUBTOTAL(109, ...)` is a filtered-row sum that excludes manually hidden rows. Use `SUBTOTAL(9, ...)` if manually hidden rows should still count.
+## Totals
 
-## 2. Conditional calculations
+### Add a whole amount column
 
-Use these when a report needs totals or counts for a category, status, or date range.
+**Use it when:** Calculate total sales for a report or reconciliation.
+
+**Formula**
+
+```excel
+=SUM(Sales[Amount])
+```
+
+**How it works:** SUM adds numeric values in the Amount column. The table reference expands when new sales rows are added.
+
+![Add a whole amount column - formula applied to sample spreadsheet data](../assets/formula-examples/sum-total.png)
+
+**What to notice:** Total = $495
+
+**Workplace tip:** Use SUM for a column total; use SUMIFS when the total needs conditions.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Add a whole amount column**. Compare with `Answer_Key` only after attempting it.
+
+### Sum values for one category
+
+**Use it when:** Total sales for one selected region without adding every row manually.
+
+**Formula**
 
 ```excel
 =SUMIF(Sales[Region],"East",Sales[Amount])
+```
+
+**How it works:** SUMIF checks the Region column and adds Amount only for rows that match East.
+
+![Sum values for one category - formula applied to sample spreadsheet data](../assets/formula-examples/sumif-region.png)
+
+**What to notice:** East total = $420
+
+**Workplace tip:** SUMIF has one condition. For multiple conditions, use SUMIFS.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Sum values for one category**. Compare with `Answer_Key` only after attempting it.
+
+### Find the average order value
+
+**Use it when:** Compare the typical transaction size across a period or team.
+
+**Formula**
+
+```excel
+=AVERAGE(Sales[Amount])
+```
+
+**How it works:** AVERAGE ignores blank cells but includes zero values. Check whether zero-value transactions belong in the business measure.
+
+![Find the average order value - formula applied to sample spreadsheet data](../assets/formula-examples/average-order.png)
+
+**What to notice:** Average = $165
+
+**Workplace tip:** The average can be distorted by unusually large orders; compare it with MEDIAN.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Find the average order value**. Compare with `Answer_Key` only after attempting it.
+
+### Count numeric values and records
+
+**Use it when:** Count records or identify missing IDs in an imported report.
+
+**Formula**
+
+```excel
+=COUNTA(Sales[OrderID])
+```
+
+**How it works:** COUNTA counts non-empty cells, including text. COUNT counts numeric cells only: =COUNT(Sales[Units]).
+
+![Count numeric values and records - formula applied to sample spreadsheet data](../assets/formula-examples/count-records.png)
+
+**What to notice:** COUNTA = 3; COUNT(Units) = 3
+
+**Workplace tip:** Use a required key column to count records; do not count a field that may be blank.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Count numeric values and records**. Compare with `Answer_Key` only after attempting it.
+
+
+## Conditional totals
+
+### Sum sales by region and status
+
+**Use it when:** Report only paid sales for a selected region.
+
+**Formula**
+
+```excel
 =SUMIFS(Sales[Amount],Sales[Region],"East",Sales[Status],"Paid")
-=COUNTIF(Sales[Status],"Open")
+```
+
+**How it works:** SUMIFS starts with the sum range, then pairs each criteria range with a condition. All conditions must match.
+
+![Sum sales by region and status - formula applied to sample spreadsheet data](../assets/formula-examples/sumifs-region-status.png)
+
+**What to notice:** Result = $240
+
+**Workplace tip:** Use cell references instead of typing East directly when a user needs to change the region.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Sum sales by region and status**. Compare with `Answer_Key` only after attempting it.
+
+### Sum sales between two dates
+
+**Use it when:** Prepare a monthly or custom-period sales report.
+
+**Formula**
+
+```excel
+=SUMIFS(Sales[Amount],Sales[OrderDate],">="&H2,Sales[OrderDate],"<"&H3)
+```
+
+**How it works:** H2 is the first date in the period; H3 is the first date after it. A less-than next-period boundary also works with date/time values.
+
+![Sum sales between two dates - formula applied to sample spreadsheet data](../assets/formula-examples/sumifs-date-window.png)
+
+**What to notice:** January total = $495
+
+**Workplace tip:** Keep dates as real Excel dates. For a month, use EOMONTH(start_date,0)+1 as the end-exclusive date.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Sum sales between two dates**. Compare with `Answer_Key` only after attempting it.
+
+### Count rows meeting two conditions
+
+**Use it when:** Count open East-region orders for an operations queue.
+
+**Formula**
+
+```excel
 =COUNTIFS(Sales[Region],"East",Sales[Status],"Open")
-=AVERAGEIF(Sales[Region],"West",Sales[Amount])
+```
+
+**How it works:** COUNTIFS counts rows only when every paired condition is true. Every criteria range must have the same shape.
+
+![Count rows meeting two conditions - formula applied to sample spreadsheet data](../assets/formula-examples/countifs-open-east.png)
+
+**What to notice:** Matching orders = 1
+
+**Workplace tip:** Use COUNTIF for one condition and COUNTIFS for two or more.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Count rows meeting two conditions**. Compare with `Answer_Key` only after attempting it.
+
+### Average paid sales in one region
+
+**Use it when:** Compare average transaction value for a department, region, or status.
+
+**Formula**
+
+```excel
 =AVERAGEIFS(Sales[Amount],Sales[Region],"West",Sales[Status],"Paid")
 ```
 
-- `SUMIF(criteria_range, criteria, [sum_range])` has one condition.
-- `SUMIFS(sum_range, criteria_range1, criteria1, ...)` accepts multiple conditions. The sum range comes first.
-- `COUNTIF(Sales[Status],"<>Paid")` counts non-Paid values, but may include blanks; add a not-blank condition if needed.
-- Criteria operators are written as text, e.g. `">=100"`, `"<>"`, `"*east*"`. Join an operator to a cell with `">="&A1`.
+**How it works:** AVERAGEIFS averages the Amount values for rows matching both Region and Status.
 
-Example: sum orders in the selected region in a date interval, where `H2` is the region and `H3:H4` are start/end dates:
+![Average paid sales in one region - formula applied to sample spreadsheet data](../assets/formula-examples/averageifs-region.png)
 
-```excel
-=SUMIFS(Sales[Amount],Sales[Region],H2,Sales[Date],">="&H3,Sales[Date],"<="&H4)
-```
+**What to notice:** Average = $75
 
-## 3. Logic and business rules
+**Workplace tip:** If there are no matching rows, Excel returns #DIV/0!; decide how a no-data result should display.
 
-```excel
-=IF([@Amount]>=50000,"Large","Standard")
-=IFS([@Amount]>=80000,"A",[@Amount]>=60000,"B",TRUE,"C")
-=AND([@Units]>0,[@Status]="Paid")
-=OR([@Status]="Pending",[@Status]="On hold")
-=NOT([@Status]="Closed")
-=IFERROR(A2/B2,0)
-=IFNA(XLOOKUP(A2,Products[ProductID],Products[Category]),"Unmapped")
-```
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Average paid sales in one region**. Compare with `Answer_Key` only after attempting it.
 
-- `IF(test, value_if_true, value_if_false)` handles two outcomes.
-- `IFS(test1, result1, ...)` checks conditions in order; put the broadest/default case last. It is available in current Excel versions.
-- `AND` requires every condition to be true; `OR` requires at least one.
-- `IFERROR` catches all formula errors. Prefer `IFNA` when only a missing lookup result should be handled, so unrelated errors remain visible.
-- Use explicit labels like `"Unmapped"` rather than hiding data issues as zero or blank.
 
-## 4. XLOOKUP - primary lookup tool
+## Logic
 
-`XLOOKUP` is the recommended lookup for modern Excel. It can look left or right, returns exact matches by default, and does not need a hard-coded column number.
+### Classify an order with IF
 
-**Syntax:**
+**Use it when:** Label each transaction based on a threshold or rule.
+
+**Formula**
 
 ```excel
-=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])
+=IF([@Amount]>=200,"Large","Standard")
 ```
 
-**Find a product category by product ID:**
+**How it works:** IF checks one condition and returns the second argument when true or the third when false. In a table, [@Amount] means this row's Amount.
+
+![Classify an order with IF - formula applied to sample spreadsheet data](../assets/formula-examples/if-status.png)
+
+**What to notice:** For $240: Large
+
+**Workplace tip:** Put the boundary in a cell if users may change the threshold.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Classify an order with IF**. Compare with `Answer_Key` only after attempting it.
+
+### Assign ordered service tiers
+
+**Use it when:** Turn a numeric score into a readable grade or priority band.
+
+**Formula**
 
 ```excel
-=XLOOKUP(A2,Products[ProductID],Products[Category],"Unmapped")
+=IFS([@Amount]>=500,"High",[@Amount]>=200,"Medium",TRUE,"Low")
 ```
 
-**Return a sales rep for an order ID:**
+**How it works:** IFS checks tests in order and returns the first matching result. TRUE at the end provides a default.
+
+![Assign ordered service tiers - formula applied to sample spreadsheet data](../assets/formula-examples/ifs-bands.png)
+
+**What to notice:** $620 = High; $240 = Medium; $75 = Low
+
+**Workplace tip:** Order rules from highest threshold to lowest to prevent an earlier rule catching too much.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Assign ordered service tiers**. Compare with `Answer_Key` only after attempting it.
+
+### Check several conditions
+
+**Use it when:** Flag a record only when multiple business requirements are satisfied.
+
+**Formula**
 
 ```excel
-=XLOOKUP(H2,Sales[OrderID],Sales[Rep],"Order not found")
+=IF(AND([@Units]>0,[@Status]="Paid"),"Ready","Review")
 ```
 
-**Return a value from a column to the left:**
+**How it works:** AND requires every test to be TRUE. OR can be used when any one of the conditions should qualify.
+
+![Check several conditions - formula applied to sample spreadsheet data](../assets/formula-examples/and-or-check.png)
+
+**What to notice:** 2 units and Paid = Ready
+
+**Workplace tip:** OR example: =OR([@Status]="Open",[@Status]="On hold")
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Check several conditions**. Compare with `Answer_Key` only after attempting it.
+
+### Display a useful message for calculation errors
+
+**Use it when:** Keep a report readable when a formula can legitimately fail for some records.
+
+**Formula**
 
 ```excel
-=XLOOKUP(H2,Sales[Product],Sales[OrderID],"Not found")
+=IFERROR(A2/B2,"Check denominator")
 ```
 
-**Match approximate commission tiers** (lookup breakpoints in ascending order; use match mode `-1` for exact or next smaller):
+**How it works:** IFERROR returns the calculation when it succeeds and the fallback message for any Excel error.
+
+![Display a useful message for calculation errors - formula applied to sample spreadsheet data](../assets/formula-examples/iferror.png)
+
+**What to notice:** Division by zero shows Check denominator
+
+**Workplace tip:** Use targeted IFNA for missing lookup results so other error types remain visible.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Display a useful message for calculation errors**. Compare with `Answer_Key` only after attempting it.
+
+
+## Lookups
+
+### Look up a category and label missing IDs
+
+**Use it when:** Bring product details from a reference list into a transaction report.
+
+**Formula**
 
 ```excel
-=XLOOKUP(H2,Commission[Tier],Commission[Rate],"Below minimum",-1)
+=XLOOKUP([@ProductID],Products[ProductID],Products[Category],"Unmapped")
 ```
 
-**Search from the last matching record** (useful when the last row is the latest record, provided data is sorted as expected):
+**How it works:** XLOOKUP finds this row's ProductID in the Products table and returns the matching Category. Exact match is the default.
+
+![Look up a category and label missing IDs - formula applied to sample spreadsheet data](../assets/formula-examples/ifna-xlookup.png)
+
+**What to notice:** P-101 = Accessories
+
+**Workplace tip:** Use a meaningful missing label like Unmapped so data-quality gaps remain visible.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Look up a category and label missing IDs**. Compare with `Answer_Key` only after attempting it.
+
+### Return a value from a column on the left
+
+**Use it when:** Look up a value without rearranging the source columns.
+
+**Formula**
 
 ```excel
-=XLOOKUP(H2,Sales[OrderID],Sales[Status],"Not found",0,-1)
+=XLOOKUP(H2,Products[Product],Products[ProductID],"Not found")
 ```
 
-**Match using two conditions** (concatenate corresponding key columns and lookup values):
+**How it works:** The lookup column and return column are independent ranges. XLOOKUP can return from either side of the lookup column.
+
+![Return a value from a column on the left - formula applied to sample spreadsheet data](../assets/formula-examples/xlookup-left.png)
+
+**What to notice:** Office Chair = P-102
+
+**Workplace tip:** Unlike VLOOKUP, XLOOKUP does not require the lookup column to be first.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Return a value from a column on the left**. Compare with `Answer_Key` only after attempting it.
+
+### Find a rate from a tier table
+
+**Use it when:** Assign a commission or discount rate using ordered breakpoints.
+
+**Formula**
+
+```excel
+=XLOOKUP(H2,Commission[MinSales],Commission[Rate],"Below minimum",-1)
+```
+
+**How it works:** Match mode -1 returns an exact match or the next smaller breakpoint. The MinSales column must be sorted ascending for this tier logic.
+
+![Find a rate from a tier table - formula applied to sample spreadsheet data](../assets/formula-examples/xlookup-approximate.png)
+
+**What to notice:** $750 sales -> 4%
+
+**Workplace tip:** Check the table order and the below-minimum case before using approximate matches.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Find a rate from a tier table**. Compare with `Answer_Key` only after attempting it.
+
+### Return the last matching record
+
+**Use it when:** Retrieve the most recently appended status when data is ordered oldest to newest.
+
+**Formula**
+
+```excel
+=XLOOKUP(H2,History[OrderID],History[Status],"Not found",0,-1)
+```
+
+**How it works:** The final -1 search mode searches from bottom to top. It returns the last matching row, not automatically the latest date unless rows are ordered by date.
+
+![Return the last matching record - formula applied to sample spreadsheet data](../assets/formula-examples/xlookup-last.png)
+
+**What to notice:** SO-101 = Shipped
+
+**Workplace tip:** Sort or validate source chronology; last row means last row in the current range.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Return the last matching record**. Compare with `Answer_Key` only after attempting it.
+
+### Look up using two conditions
+
+**Use it when:** Return a value when a single key is not unique, such as region plus product.
+
+**Formula**
 
 ```excel
 =XLOOKUP(H2&I2,Sales[Region]&Sales[Product],Sales[Amount],"Not found")
 ```
 
-The multi-condition example requires a modern dynamic-array-capable Excel version. For large datasets, consider a helper key column or Power Query merge.
+**How it works:** The lookup value concatenates the selected region and product; the lookup array combines the corresponding fields row by row.
 
-**Match a text pattern with wildcards** (`2` is wildcard match mode):
+![Look up using two conditions - formula applied to sample spreadsheet data](../assets/formula-examples/xlookup-two-criteria.png)
 
-```excel
-=XLOOKUP("*widget*",Products[Product],Products[Category],"No match",2)
-```
+**What to notice:** East + Desk Lamp = $240
 
-### XLOOKUP match and search modes
+**Workplace tip:** If the pair occurs more than once, XLOOKUP returns the first match. Use SUMIFS for a total or FILTER for all matches.
 
-- `match_mode` omitted or `0`: exact match (recommended default)
-- `-1`: exact match or next smaller item
-- `1`: exact match or next larger item
-- `2`: wildcard match (`*`, `?`, and `~` escape)
-- `search_mode` omitted or `1`: first to last
-- `-1`: last to first
-- `2` / `-2`: binary search on data sorted ascending / descending; only use with correctly sorted data
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Look up using two conditions**. Compare with `Answer_Key` only after attempting it.
 
-If a key occurs multiple times, XLOOKUP returns the first match by default. Use reverse search if you specifically need the last one. To return all matching rows, use `FILTER`.
+### Find a text match with wildcards
 
-### Legacy lookup alternatives
+**Use it when:** Find a category when the searched product name is only partially known.
+
+**Formula**
 
 ```excel
-=VLOOKUP(A2,$A$2:$D$100,4,FALSE)
-=INDEX($C$2:$C$100,MATCH(A2,$A$2:$A$100,0))
+=XLOOKUP("*lamp*",Products[Product],Products[Category],"No match",2)
 ```
 
-- `VLOOKUP` requires the lookup key in the first column of the table range and a numeric return-column index. Use `FALSE` for exact match.
-- `INDEX` + `MATCH` supports lookups in either direction and works in older Excel versions.
-- For new workbooks, prefer XLOOKUP when available. XLOOKUP is not supported in Excel 2016/2019 perpetual releases.
+**How it works:** Match mode 2 enables wildcard matching. * matches any number of characters; ? matches one character.
 
-## 5. FILTER and dynamic arrays
+![Find a text match with wildcards - formula applied to sample spreadsheet data](../assets/formula-examples/xlookup-wildcard.png)
 
-`FILTER` returns every row that meets a condition and spills the result into neighboring cells. Keep the spill area empty; do not put the formula inside an Excel Table.
+**What to notice:** *lamp* = Lighting
 
-**Syntax:**
+**Workplace tip:** Use exact-match XLOOKUP for IDs; wildcard matching is more useful for searching descriptive text.
 
-```excel
-=FILTER(array, include, [if_empty])
-```
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Find a text match with wildcards**. Compare with `Answer_Key` only after attempting it.
 
-**Show all open orders:**
+
+## Dynamic arrays
+
+### Return every open order
+
+**Use it when:** Create a live exception list without copying or manually filtering rows.
+
+**Formula**
 
 ```excel
 =FILTER(Sales,Sales[Status]="Open","No open orders")
 ```
 
-**Show paid East-region orders:** multiply conditions for AND:
+**How it works:** FILTER returns every row whose Status is Open and spills the result into neighboring cells.
+
+![Return every open order - formula applied to sample spreadsheet data](../assets/formula-examples/filter-open.png)
+
+**What to notice:** SO-102 and SO-103 spill into the output
+
+**Workplace tip:** Leave the spill area clear. FILTER is available in Microsoft 365 and Excel 2021 or later.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Return every open order**. Compare with `Answer_Key` only after attempting it.
+
+### Filter with two AND conditions
+
+**Use it when:** Show only records that meet every selected condition.
+
+**Formula**
 
 ```excel
-=FILTER(Sales,(Sales[Status]="Paid")*(Sales[Region]="East"),"No matching orders")
+=FILTER(Sales,(Sales[Region]=H2)*(Sales[Status]="Paid"),"No matches")
 ```
 
-**Show East OR West:** add conditions for OR:
+**How it works:** Multiplication combines TRUE/FALSE arrays as AND: both region and status must match.
+
+![Filter with two AND conditions - formula applied to sample spreadsheet data](../assets/formula-examples/filter-and.png)
+
+**What to notice:** Only East + Paid is returned
+
+**Workplace tip:** Use parentheses around each condition before multiplying.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Filter with two AND conditions**. Compare with `Answer_Key` only after attempting it.
+
+### Filter with an OR condition
+
+**Use it when:** Build a queue containing records from either of two selected groups.
+
+**Formula**
 
 ```excel
-=FILTER(Sales,(Sales[Region]="East")+(Sales[Region]="West"),"No matching orders")
+=FILTER(Sales,(Sales[Region]="East")+(Sales[Region]="West"),"No matches")
 ```
 
-**Filter by date window:**
+**How it works:** Addition combines TRUE/FALSE arrays as OR: a row is included when at least one condition is true.
+
+![Filter with an OR condition - formula applied to sample spreadsheet data](../assets/formula-examples/filter-or.png)
+
+**What to notice:** East and West rows are returned
+
+**Workplace tip:** Use * for AND and + for OR; use distinct, clearly parenthesized tests.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Filter with an OR condition**. Compare with `Answer_Key` only after attempting it.
+
+### Filter orders inside a date range
+
+**Use it when:** Show transactions within user-selected start and end dates.
+
+**Formula**
 
 ```excel
-=FILTER(Sales,(Sales[Date]>=H2)*(Sales[Date]<=H3),"No orders in period")
+=FILTER(Sales,(Sales[OrderDate]>=H2)*(Sales[OrderDate]<H3),"No orders in period")
 ```
 
-**Return selected columns from matching records:**
+**How it works:** The lower bound is inclusive and the next-period boundary H3 is exclusive, which works reliably if dates include times.
+
+![Filter orders inside a date range - formula applied to sample spreadsheet data](../assets/formula-examples/filter-date-range.png)
+
+**What to notice:** January 31 is included; February 1 is not
+
+**Workplace tip:** Set H2 and H3 to real Excel dates, not text.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Filter orders inside a date range**. Compare with `Answer_Key` only after attempting it.
+
+### Create a distinct list of regions
+
+**Use it when:** Produce a live list for filters, validation, or a report.
+
+**Formula**
 
 ```excel
-=FILTER(Sales[[OrderID]:[Amount]],Sales[Status]="Open","No open orders")
+=SORT(UNIQUE(Sales[Region]))
 ```
 
-`FILTER` is available in Microsoft 365 and Excel 2021 or later. Older Excel versions need filters, PivotTables, or another method. If your data has errors in the include array, FILTER can return an error; clean/check source values first.
+**How it works:** UNIQUE removes repeated region names; SORT orders the returned list ascending.
 
-### Related dynamic-array functions
+![Create a distinct list of regions - formula applied to sample spreadsheet data](../assets/formula-examples/unique-regions.png)
+
+**What to notice:** East, North, West
+
+**Workplace tip:** The result spills. This is a dynamic list and updates when the source table changes.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Create a distinct list of regions**. Compare with `Answer_Key` only after attempting it.
+
+### Sort records by sales amount
+
+**Use it when:** Show the largest transactions or rank records for review.
+
+**Formula**
 
 ```excel
-=SORT(FILTER(Sales,Sales[Status]="Open"),2,1)
 =SORTBY(Sales,Sales[Amount],-1)
-=UNIQUE(Sales[Region])
-=UNIQUE(Sales[[Region]:[Product]])
-=TAKE(SORTBY(Sales,Sales[Amount],-1),10)
-=CHOOSECOLS(Sales,1,3,7)
 ```
 
-- `SORT(array,[sort_index],[sort_order])` sorts by a column position; `1` ascending, `-1` descending.
-- `SORTBY(array, by_array, [sort_order])` sorts by another range/column.
-- `UNIQUE(array)` returns distinct entries/rows.
-- `TAKE(array, rows, [columns])` returns the first or last number of rows/columns; negative counts take from the end.
-- `CHOOSECOLS(array, ...)` returns selected columns.
+**How it works:** SORTBY sorts the rows in Sales using the Amount column. -1 means descending.
 
-These newer functions generally require Microsoft 365 or a recent Excel release. Dynamic arrays spill; a blocked destination results in `#SPILL!`.
+![Sort records by sales amount - formula applied to sample spreadsheet data](../assets/formula-examples/sortby-top.png)
 
-## 6. Text cleanup and extraction
+**What to notice:** Largest amount appears first
+
+**Workplace tip:** For just the top 10, use TAKE(SORTBY(...),10) in supported Excel versions.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Sort records by sales amount**. Compare with `Answer_Key` only after attempting it.
+
+
+## Text
+
+### Clean extra spaces in imported text
+
+**Use it when:** Normalize names or categories copied from email, web pages, or CSV exports.
+
+**Formula**
 
 ```excel
-=TRIM(A2)
-=CLEAN(A2)
-=SUBSTITUTE(A2,CHAR(160)," ")
-=UPPER(A2)
-=LOWER(A2)
-=PROPER(A2)
-=LEFT(A2,3)
-=RIGHT(A2,4)
-=MID(A2,5,6)
-=LEN(A2)
-=FIND("-",A2)
-=SEARCH("east",A2)
+=TRIM(SUBSTITUTE(A2,CHAR(160)," "))
+```
+
+**How it works:** SUBSTITUTE converts nonbreaking spaces to ordinary spaces; TRIM removes leading, trailing, and repeated ordinary spaces.
+
+![Clean extra spaces in imported text - formula applied to sample spreadsheet data](../assets/formula-examples/trim-clean.png)
+
+**What to notice:** East Team
+
+**Workplace tip:** CLEAN removes many nonprinting characters, but does not remove every Unicode whitespace character.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Clean extra spaces in imported text**. Compare with `Answer_Key` only after attempting it.
+
+### Extract an ID prefix
+
+**Use it when:** Split a combined code into the part before a delimiter.
+
+**Formula**
+
+```excel
 =TEXTBEFORE(A2,"-")
-=TEXTAFTER(A2,"-")
+```
+
+**How it works:** TEXTBEFORE returns the text before the first hyphen; TEXTAFTER returns the part after it.
+
+![Extract an ID prefix - formula applied to sample spreadsheet data](../assets/formula-examples/textbefore.png)
+
+**What to notice:** INV-2048 -> INV
+
+**Workplace tip:** TEXTBEFORE and TEXTAFTER are available in modern Excel; older releases may need LEFT/FIND.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Extract an ID prefix**. Compare with `Answer_Key` only after attempting it.
+
+### Split one field into multiple columns
+
+**Use it when:** Separate a combined name, code, or delimited import field.
+
+**Formula**
+
+```excel
 =TEXTSPLIT(A2,"-")
+```
+
+**How it works:** TEXTSPLIT uses the hyphen as a column delimiter and spills pieces across adjacent cells.
+
+![Split one field into multiple columns - formula applied to sample spreadsheet data](../assets/formula-examples/textsplit.png)
+
+**What to notice:** East | Office
+
+**Workplace tip:** Use TEXTJOIN to combine values later; dynamic-array output needs empty cells to spill into.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Split one field into multiple columns**. Compare with `Answer_Key` only after attempting it.
+
+### Combine fields while skipping blanks
+
+**Use it when:** Build a full name or readable label from separate columns.
+
+**Formula**
+
+```excel
 =TEXTJOIN(" ",TRUE,A2:C2)
 ```
 
-- `TRIM` removes ordinary leading/trailing spaces and repeated interior spaces. It does not remove nonbreaking spaces sometimes copied from websites.
-- `CLEAN` removes many nonprinting characters. For nonbreaking spaces, use `=TRIM(SUBSTITUTE(A2,CHAR(160)," "))`.
-- `SUBSTITUTE` replaces matching text; `REPLACE` replaces text by position.
-- `FIND` is case-sensitive; `SEARCH` is not and supports wildcards.
-- `TEXTBEFORE`, `TEXTAFTER`, and `TEXTSPLIT` are available in modern Excel. Older versions can use `LEFT`/`MID`/`RIGHT` with `FIND`.
-- `TEXT(value, format_text)` formats a value as text, e.g. `=TEXT(A2,"yyyy-mm")`. Do not convert numeric values to text if they need to remain numeric for calculations.
+**How it works:** TEXTJOIN inserts a space between values and TRUE tells Excel to ignore empty cells.
 
-## 7. Dates and times
+![Combine fields while skipping blanks - formula applied to sample spreadsheet data](../assets/formula-examples/textjoin.png)
 
-Excel stores dates as serial numbers. Format the cell to display a date; do not treat a date-looking text string as a reliable date value.
+**What to notice:** Asha + blank + Patel = Asha Patel
+
+**Workplace tip:** Use a delimiter that fits the output; use CONCAT when no delimiter is needed.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Combine fields while skipping blanks**. Compare with `Answer_Key` only after attempting it.
+
+
+## Dates
+
+### Calculate month-end dates
+
+**Use it when:** Build month boundaries for financial and operational reports.
+
+**Formula**
 
 ```excel
-=TODAY()
-=NOW()
-=DATE(2026,12,31)
-=YEAR([@Date])
-=MONTH([@Date])
-=DAY([@Date])
-=EOMONTH([@Date],0)
-=EDATE([@Date],3)
-=NETWORKDAYS(H2,H3,Holidays[Date])
-=WORKDAY(H2,5,Holidays[Date])
-=DATEDIF(H2,H3,"m")
+=EOMONTH(A2,0)
 ```
 
-- `TODAY` returns the current date; `NOW` returns current date and time and updates when recalculated.
-- `EOMONTH` finds month end; `EDATE` moves by months.
-- `NETWORKDAYS` counts workdays excluding weekends and optional holidays; `WORKDAY` returns a date after a number of workdays.
-- `DATEDIF` calculates elapsed years/months/days; it is a legacy-compatible function not shown in some formula menus.
-- For month reporting, use actual date boundaries with `SUMIFS` rather than comparing month names stored as text.
+**How it works:** EOMONTH returns the final calendar day of the month containing A2. Use 1 for next month's end and -1 for last month's end.
 
-## 8. Rounding and numeric functions
+![Calculate month-end dates - formula applied to sample spreadsheet data](../assets/formula-examples/eomonth.png)
+
+**What to notice:** Feb 12, 2025 -> Feb 28, 2025
+
+**Workplace tip:** Excel stores dates as numbers. Apply a date format to display the result as a date.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Calculate month-end dates**. Compare with `Answer_Key` only after attempting it.
+
+### Count working days and holidays
+
+**Use it when:** Measure business turnaround time excluding weekends and listed holidays.
+
+**Formula**
+
+```excel
+=NETWORKDAYS(A2,B2,Holidays[Date])
+```
+
+**How it works:** NETWORKDAYS counts weekdays between the start and end dates, inclusive, excluding dates in the Holidays table.
+
+![Count working days and holidays - formula applied to sample spreadsheet data](../assets/formula-examples/networkdays.png)
+
+**What to notice:** 5 weekdays - 1 holiday = 4
+
+**Workplace tip:** Use NETWORKDAYS.INTL when the weekend pattern differs from Saturday and Sunday.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Count working days and holidays**. Compare with `Answer_Key` only after attempting it.
+
+
+## Finance
+
+### Calculate gross profit and margin
+
+**Use it when:** Measure profit contribution before operating expenses.
+
+**Formula**
+
+```excel
+=(Revenue-Cost)/Revenue
+```
+
+**How it works:** Gross profit is revenue minus cost. Margin divides gross profit by revenue; format the result as a percentage.
+
+![Calculate gross profit and margin - formula applied to sample spreadsheet data](../assets/formula-examples/gross-margin.png)
+
+**What to notice:** ($240 - $150) / $240 = 37.5%
+
+**Workplace tip:** Margin uses revenue as the denominator. Markup instead divides profit by cost.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Calculate gross profit and margin**. Compare with `Answer_Key` only after attempting it.
+
+### Calculate actual versus budget variance
+
+**Use it when:** Report performance against plan in currency and percentage terms.
+
+**Formula**
+
+```excel
+=Actual-Budget
+```
+
+**How it works:** Variance is actual minus budget. Variance percentage is (Actual-Budget)/Budget and needs an explicit zero-budget rule.
+
+![Calculate actual versus budget variance - formula applied to sample spreadsheet data](../assets/formula-examples/variance.png)
+
+**What to notice:** $12,000 - $10,000 = $2,000 favorable
+
+**Workplace tip:** Favorable/unfavorable depends on whether the metric is revenue, cost, or another KPI.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Calculate actual versus budget variance**. Compare with `Answer_Key` only after attempting it.
+
+
+## Numbers
+
+### Round a calculated currency value
+
+**Use it when:** Apply a required precision rule to a calculation.
+
+**Formula**
 
 ```excel
 =ROUND(A2,2)
-=ROUNDUP(A2,0)
-=ROUNDDOWN(A2,0)
-=INT(A2)
-=ABS(A2)
-=MOD(A2,7)
-=CEILING.MATH(A2,5)
-=FLOOR.MATH(A2,5)
 ```
 
-Use `ROUND` for display/calculation rules that require a fixed number of decimals. Cell formatting only changes how a number appears; it does not change the stored value.
+**How it works:** ROUND rounds to two decimal places. ROUNDUP and ROUNDDOWN always move away from or toward zero respectively.
 
-## 9. Ranking and analysis helpers
+![Round a calculated currency value - formula applied to sample spreadsheet data](../assets/formula-examples/round-currency.png)
+
+**What to notice:** $18.376 -> $18.38
+
+**Workplace tip:** Number formatting only changes appearance; ROUND changes the calculated value.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Round a calculated currency value**. Compare with `Answer_Key` only after attempting it.
+
+
+## Analysis
+
+### Rank employees by sales
+
+**Use it when:** Identify top performers or prioritize accounts for review.
+
+**Formula**
 
 ```excel
-=RANK.EQ(A2,$A$2:$A$100,0)
-=LARGE(Sales[Amount],3)
-=SMALL(Sales[Amount],3)
-=SUMPRODUCT((Sales[Region]=H2)*Sales[Amount])
+=RANK.EQ(B2,$B$2:$B$5,0)
 ```
 
-- `RANK.EQ` ranks a value; `0` means largest value ranks first.
-- `LARGE` and `SMALL` return the Nth largest/smallest value.
-- `SUMPRODUCT` multiplies arrays and sums the results; it can implement multi-condition calculations but `SUMIFS` is usually clearer for simple conditional totals.
+**How it works:** RANK.EQ returns the rank of B2 within the fixed range. Zero means the largest value receives rank 1.
 
-## 10. Error handling and checking
+![Rank employees by sales - formula applied to sample spreadsheet data](../assets/formula-examples/rank-sales.png)
+
+**What to notice:** $500 -> rank 1
+
+**Workplace tip:** The dollar signs keep the comparison range fixed when you copy the formula down.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Rank employees by sales**. Compare with `Answer_Key` only after attempting it.
+
+### Total only visible filtered rows
+
+**Use it when:** Show a total that changes with a worksheet filter.
+
+**Formula**
 
 ```excel
-=IFNA(XLOOKUP(A2,Products[ProductID],Products[Category]),"Unmapped")
-=ISBLANK(A2)
-=ISNUMBER(A2)
-=ISTEXT(A2)
-=ISERROR(A2)
-=FORMULATEXT(B2)
+=SUBTOTAL(109,Sales[Amount])
 ```
 
-Common errors:
+**How it works:** Function number 109 means SUM while excluding filtered-out and manually hidden rows.
 
-| Error | Typical cause | First check |
-|---|---|---|
-| `#N/A` | Lookup key not found | Check spelling, spaces, data types, and key existence |
-| `#VALUE!` | Incompatible value type | Check text/numeric values and function arguments |
-| `#REF!` | Deleted or invalid reference | Repair the source range/reference |
-| `#DIV/0!` | Dividing by zero or blank | Check denominator and business rule |
-| `#NAME?` | Misspelled function/name or unsupported function | Check spelling, named ranges, and Excel version |
-| `#SPILL!` | Dynamic-array output is blocked | Clear cells in the spill range or move the formula |
-| `#NUM!` | Invalid numeric input/result | Check bounds and numeric arguments |
+![Total only visible filtered rows - formula applied to sample spreadsheet data](../assets/formula-examples/subtotal-filtered.png)
 
-Do not wrap every formula in `IFERROR(...,0)`: it can hide broken references and turn missing data into plausible-looking totals. Use an explicit message or `IFNA` where appropriate.
+**What to notice:** Visible subtotal = $315
 
-## 11. Finance and business calculations
+**Workplace tip:** Use 9 instead of 109 if manually hidden rows should still be included.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Total only visible filtered rows**. Compare with `Answer_Key` only after attempting it.
+
+### Calculate a conditional weighted total
+
+**Use it when:** Multiply values row by row and total only records matching a condition.
+
+**Formula**
 
 ```excel
-=Amount*(1+TaxRate)
-=Revenue-Cost
-=IFERROR((Actual-Budget)/Budget,0)
-=PMT(AnnualRate/12,Years*12,-LoanAmount)
-=NPV(DiscountRate,FutureCashFlows)+InitialCashFlow
-=IRR(CashFlows)
+=SUMPRODUCT((Sales[Region]="East")*Sales[Units]*Sales[UnitPrice])
 ```
 
-- Gross profit = revenue minus cost. Gross margin = gross profit divided by revenue.
-- Variance = actual minus budget. Variance % = `(actual-budget)/budget`; define behavior when budget is zero.
-- `PMT` estimates a periodic loan payment; the rate and number of periods must use the same period (e.g. monthly rate and months).
-- `NPV` discounts future periodic cash flows; initial cash flow at time zero is typically added separately as shown.
-- `IRR` estimates a periodic internal rate of return and requires cash flows with at least one positive and one negative value.
+**How it works:** The region test creates 1s and 0s; SUMPRODUCT multiplies each row's units and price, then sums East-region rows.
 
-## 12. Choose the right tool
+![Calculate a conditional weighted total - formula applied to sample spreadsheet data](../assets/formula-examples/sumproduct.png)
 
-| Need | Good starting point |
+**What to notice:** East weighted total = $240
+
+**Workplace tip:** For a simple conditional sum, SUMIFS is clearer. Use SUMPRODUCT when row-wise multiplication is required.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Calculate a conditional weighted total**. Compare with `Answer_Key` only after attempting it.
+
+
+## Error checks
+
+### Handle a zero denominator safely
+
+**Use it when:** Prevent a percentage calculation from showing #DIV/0! when there is no budget.
+
+**Formula**
+
+```excel
+=IF(B2=0,"No budget",(A2-B2)/B2)
+```
+
+**How it works:** The IF checks for zero before dividing. This is more informative than replacing every error with zero.
+
+![Handle a zero denominator safely - formula applied to sample spreadsheet data](../assets/formula-examples/iferror-divide.png)
+
+**What to notice:** A zero budget returns No budget
+
+**Workplace tip:** Use IFNA for missing lookup results; reserve IFERROR for cases where any error has the same intended handling.
+
+**Try it:** Open the `Formula_Practice` sheet in the workbook and complete the task for **Handle a zero denominator safely**. Compare with `Answer_Key` only after attempting it.
+
+
+## Choosing the right tool
+
+| Need | Start with |
 |---|---|
-| Bring one matching attribute onto each row | `XLOOKUP` |
-| Return all rows matching conditions | `FILTER` |
-| Calculate total/count for criteria | `SUMIFS` / `COUNTIFS` |
-| Summarize and explore categories | PivotTable |
-| Clean/merge recurring imports | Power Query |
-| Return a distinct list | `UNIQUE` or PivotTable |
-| Calculate with multiple financial periods | Financial functions or a validated model |
+| Return one matching attribute for each row | XLOOKUP |
+| Return all rows that match conditions | FILTER |
+| Sum or count rows that meet conditions | SUMIFS / COUNTIFS |
+| Summarize and explore categories interactively | PivotTable |
+| Clean and combine recurring source files | Power Query |
+| Produce a sorted list of distinct values | SORT(UNIQUE(...)) |
 
-## Formula audit checklist
+## Formula safety checklist
 
-- Test a normal case, a missing key, a duplicate key, a blank, and a zero.
-- Confirm lookup keys have the same data type (text IDs and numeric IDs do not match reliably).
-- Confirm dates are real Excel dates, not text.
-- Check references and criteria after copying formulas or extending data.
-- Compare key totals against the source and an independent method.
-- Decide explicitly how blanks, errors, duplicates, and zero denominators should behave.
-- Document Excel version requirements for XLOOKUP, FILTER, and other newer functions.
+- Test a normal value, a missing key, a duplicate key, a blank, and zero.
+- Confirm IDs use the same data type on both sides of a lookup.
+- Decide whether duplicate keys should return one result, all results, or a sum.
+- Use real Excel dates and explicit inclusive/exclusive date boundaries.
+- Avoid hiding every error with `IFERROR(...,0)`; use a message or targeted `IFNA` when appropriate.
+- Reconcile important totals to a second method or source report.
 
-## Practice tasks
+## Learning references
 
-1. Use XLOOKUP to return each product's category; show `"Unmapped"` for missing products.
-2. Use FILTER to list open orders, then filter paid orders in a selected region.
-3. Calculate monthly paid sales for a selected region using SUMIFS and date boundaries.
-4. Return a unique list of regions, then sort it alphabetically.
-5. Clean product names containing extra spaces and nonbreaking spaces.
-6. Calculate workdays between order date and delivery date, excluding a holiday list.
-7. Rank sales reps by total sales and reconcile the grand total with the source.
+These lessons and the sample workbook are original, but their topic coverage was cross-checked against the following learning references. No workbook content or datasets are copied from these repositories.
+
+- [Alex The Analyst - Excel-Tutorial](https://github.com/AlexTheAnalyst/Excel-Tutorial) - its repository includes practice workbooks for common/popular functions, XLOOKUP, and an Excel project dataset.
+- [shadsluiter - ExcelExamples](https://github.com/shadsluiter/ExcelExamples) - example workbook files paired with Excel tutorial material.
+- [Microsoft Support: XLOOKUP function](https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929)
+- [Microsoft Support: FILTER function](https://support.microsoft.com/en-us/office/filter-function-f4f7cb66-82eb-4767-8f7c-4877ad80c759)
+- [Microsoft Support: Dynamic array formulas and spilled array behavior](https://support.microsoft.com/en-us/office/dynamic-array-formulas-and-spilled-array-behavior-205c6b06-03ba-4151-89a1-87a7eb36e531)
+
+The GitHub repositories above have no license file detected, so they are credited as references only; their files/content are not redistributed here.
