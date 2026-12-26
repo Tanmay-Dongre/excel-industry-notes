@@ -1,54 +1,56 @@
 # 4. PivotTables
 
-## When to use a PivotTable
+## When to use one
 
-- Summarize large data quickly
-- Compare categories
-- Calculate totals and percentages
-- Explore dimensions interactively
-- Create reusable management reports
+PivotTables are useful for quickly grouping and summarizing a clean, tabular source: sales by region/month, order counts by status, or average handling time by team. They are exploratory summaries; they do not repair bad source data or define an ambiguous business metric for you.
 
-## Standard layout
+## Prepare the source
+
+- Use one header row with unique, nonblank field names.
+- Keep each row at a consistent grain (for example, one row per order line).
+- Ensure dates and numbers are real date/number values.
+- Remove blank rows and investigate duplicate business keys.
+- Convert the range to an Excel Table so newly appended rows are included in the source.
+
+## Build a first summary
+
+1. Select a cell in the Table and choose **Insert > PivotTable**.
+2. Place the PivotTable on a new worksheet or a clearly separated report area.
+3. Drag `Region` to **Rows**, `OrderDate` to **Columns** (then group by month if appropriate), and `Amount` to **Values**.
+4. Open **Value Field Settings** and verify the calculation is **Sum of Amount**, not Count. A numeric field can show Count when the source contains text or blanks.
+5. Format the values (currency, whole number, or percentage) and label units.
+6. Add a filter or slicer only when the audience needs it; test that selections update all intended PivotTables.
+
+Typical field layout:
 
 ```text
-Rows:     Category or dimension
-Columns:  Time period or status
-Values:   Sum/Count/Average of measure
-Filters:  Region or department
+Rows:     Region or another category
+Columns:  Month or status
+Values:   Sum of Amount, Count of OrderID, or Average of duration
+Filters:  Optional report-level filter
 ```
 
-## PivotTable workflow
+## Useful summaries
 
-1. Convert source data to an Excel table.
-2. Create the PivotTable from the table.
-3. Add fields to Rows, Columns, Values, and Filters.
-4. Change Value Field Settings for the correct calculation.
-5. Format numbers consistently.
-6. Add a refresh command or VBA/Power Query refresh step.
+- Sum of sales or costs
+- Count of records or distinct IDs (distinct count requires adding the source to the Data Model)
+- Average duration or value
+- Percent of grand total
+- Running total or difference from a prior period
 
-## Useful calculations
+Choose the aggregation that matches the question. “Average of order amount” is not the same as “total sales divided by number of unique orders” if the source has multiple lines per order.
 
-- Sum of sales
-- Count of orders
-- Average handling time
-- `% of Grand Total`
-- `% of Column Total`
-- Running total
-- Year-over-year difference
+## Refresh and troubleshoot
 
-## Recommended practices
+Use **PivotTable Analyze > Refresh** after source changes, or **Refresh All** for a workbook with multiple connections. If a new record is missing, verify that the source is the expanding Table and that the row was added inside it. Refreshing does not fix a bad source range, invalid types, or duplicate rows.
 
-- Use descriptive field names.
-- Remove subtotals when a flat summary is easier to read.
-- Use a pivot cache for the source and refresh after source changes.
-- Keep source data in a separate worksheet.
-- Avoid manually typing totals that the PivotTable creates.
+Common checks:
 
-## Pivot validation
+- **Count instead of Sum:** inspect the source column for text-formatted numbers or errors.
+- **Dates grouped incorrectly:** convert text dates to real dates and refresh.
+- **Old labels remain:** inspect source values; PivotTables may retain deleted items in their cache.
+- **Totals seem wrong:** check filters, hidden rows (the source may still include them), duplicate records, and the source range.
 
-Compare the PivotTable total with:
+## Validate before sharing
 
-- A direct `SUMIFS` formula
-- A table total
-- A database or source-system report
-- A check for duplicated source records
+Compare grand totals with an independent `SUMIFS`/`COUNTIFS` calculation, a source-system control total, or a separately prepared summary. Check the same filter/date scope and confirm that the row count and key uniqueness match expectations. Document the source and last refresh time.

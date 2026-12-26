@@ -1,60 +1,51 @@
 # 6. Dashboards and Charts
 
-## Dashboard requirements
+## Define the decision first
 
-Start with the decisions the dashboard must support:
+Before adding charts, write down the audience, decision, reporting grain, time period, target, refresh cadence, and required filters. Define every KPI (numerator, denominator, exclusions, unit, and period). For example, “on-time rate” could mean on-time deliveries divided by all deliveries due in the period; decide how cancellations and missing delivery dates are treated.
 
-- Which KPIs are required?
-- Who will use the dashboard?
-- Which periods matter?
-- What is the target or benchmark?
-- Which filters should be available?
-- How often will data refresh?
+## Choose useful measures
 
-## Common KPIs
+Common measures include total revenue/cost, actual-versus-target variance, period-over-period change, completion/on-time rate, average processing time, and customer/employee counts. Specify whether a metric is additive, averaged, or a rate. Do not average precomputed percentages when the correct result is total numerator divided by total denominator.
 
-- Total revenue or cost
-- Variance to budget
-- Month-on-month change
-- Completion or on-time rate
-- Average processing time
-- Customer or employee count
-- Conversion or retention rate
+Example definitions:
 
-## Chart selection
+```text
+Variance amount = Actual - Target
+Variance %      = (Actual - Target) / Target, with an explicit zero-target rule
+On-time rate    = On-time deliveries / Eligible deliveries
+```
 
-| Comparison | Chart |
-|---|---|
-| Trend over time | Line chart |
-| Category totals | Bar chart |
-| Proportions | Pie or doughnut only for few categories |
-| Distribution | Histogram |
-| Two numeric measures | Scatter chart |
-| KPI status | KPI card or conditional format |
+For costs, a negative variance may be favorable; for revenue, it may be unfavorable. Label the business interpretation rather than assuming sign alone communicates it.
 
-## Dashboard layout
+## Select a chart
 
-1. KPIs at the top.
-2. Main trend chart in the largest area.
-3. Supporting breakdown charts to the side.
-4. Filters/slicers together.
-5. Source notes and refresh date in a footer.
+| Question | Good starting point | Watch for |
+|---|---|---|
+| How has a measure changed over time? | Line chart | Use a consistent time interval and chronological axis |
+| Which categories are largest? | Sorted horizontal bar | Too many categories; group or filter the long tail |
+| How does actual compare with target? | Bar/column with target reference | Keep units and baseline clear |
+| What is the distribution? | Histogram or box plot (if available) | Show bin/measurement definitions |
+| Do two measures move together? | Scatter plot | Correlation does not prove causation |
+| What is the current headline value? | KPI card with context | Include period, unit, and comparison |
 
-## Design rules
+Use pie/doughnut charts only for a few parts of one whole. Avoid 3D effects and truncated axes that exaggerate differences.
 
-- Use consistent colors.
-- Avoid 3D charts.
-- Avoid chartjunk and unnecessary borders.
-- Use horizontal bars for many categories.
-- Label units explicitly.
-- Include a date and refresh status.
-- Test with a keyboard and with different screen sizes.
+## Build and lay out
 
-## Validation
+1. Prepare a clean, refreshable source and a clearly defined summary layer.
+2. Put the most decision-relevant KPI cards and main trend first.
+3. Add only breakdowns that answer a likely follow-up question.
+4. Group slicers/filters and make the selected scope visible.
+5. Include metric definitions or a link to them, source, last refresh, and period covered.
+6. Test with different filter selections and screen sizes; check readable labels, color contrast, keyboard access, and a non-color cue for status.
 
-Reconcile every KPI with:
+Keep chart colors consistent across pages. Use descriptive titles (“Orders by month, Jan–Jun”) instead of generic labels (“Chart 1”).
 
-- Source records
-- Pivot totals
-- Independent formulas
-- Previously issued reports
+## Validate before publishing
+
+- Reconcile each KPI with source records and an independent formula or trusted report.
+- Check the same date range, filters, exclusions, and units on both sides.
+- Test boundary periods, zero denominators, missing categories, and empty filter results.
+- Verify that refresh updates every visual and that no stale PivotTable/connection remains.
+- Ask a reviewer to reproduce one key metric from the source.
