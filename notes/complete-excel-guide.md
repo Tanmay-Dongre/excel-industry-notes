@@ -16,6 +16,21 @@ This is a hands-on, single-file course for building reliable Excel reports. Ever
 - [Lesson 10: Power Query, dashboards, and automation](#lesson-10-power-query-dashboards-and-automation)
 - [Career roadmap](#career-roadmap)
 
+## Your Learning Tracker
+
+- [ ] 🧭 Lesson 1: Get comfortable in Excel
+- [ ] 📋 Lesson 2: Excel Tables and structured references
+- [ ] 🧮 Lesson 3: Totals and conditional totals
+- [ ] 🧠 Lesson 4: Logic and error-safe formulas
+- [ ] 🔍 Lesson 5: Lookups and mappings
+- [ ] 📅 Lesson 6: Text and date functions
+- [ ] ⚡ Lesson 7: Dynamic arrays and modern formulas
+- [ ] 🧹 Lesson 8: Data workflows
+- [ ] 📊 Lesson 9: PivotTables
+- [ ] 🚀 Lesson 10: Power Query, dashboards, and automation
+
+---
+
 ## Lesson 0: Set up your workbook
 
 1. Download [industry-excel-practice.xlsx](../assets/excel-practice/industry-excel-practice.xlsx).
@@ -75,11 +90,14 @@ Use these totals after every major workflow. If a result differs, check the sour
 
 > **Practice convention:** Put criteria in blue cells, source ranges in yellow, and the output in a green cell. In the workbook, use `Formula_Practice` for prompts and `Answer_Key` for solutions after attempting each task.
 
-## Lesson 1: Get comfortable in Excel
+---
+
+## 🧭 Lesson 1: Get comfortable in Excel
 
 ### 1.1 Read the workbook before touching it
 
-**When you need this:** A manager sends you a workbook and asks you to verify one number. Before changing any formula, you need to identify the right sheet, row, column, and displayed value.
+> [!NOTE]
+> **When you need this:** A manager sends you a workbook and asks you to verify one number. Before changing any formula, identify the right sheet, row, column, and displayed value.
 
 A workbook is the entire file. A worksheet is one tab in that file. Use this visual map:
 
@@ -100,7 +118,8 @@ A workbook is the entire file. A worksheet is one tab in that file. Use this vis
 
 ### 1.2 Formula anatomy and data types
 
-**When you need this:** You receive a sales requirement such as “calculate 3 units at $80 each.”
+> [!NOTE]
+> **When you need this:** You receive a sales requirement such as “calculate 3 units at $80 each.”
 
 Plain-English syntax:
 
@@ -129,7 +148,8 @@ Excel stores different values as:
 
 If a date shows as `45672`, press `Ctrl+1`, choose **Date**, and select `yyyy-mm-dd`. This changes display, not the underlying date.
 
-**Common beginner mistake & fix:** Typing `3*80` without `=` makes Excel store text. Add `=` first. If a number fills with `###`, the column is too narrow; double-click the column-header border to AutoFit.
+> [!WARNING]
+> **Common beginner mistake & fix:** Typing `3*80` without `=` makes Excel store text. Add `=` first. If a number fills with `###`, the column is too narrow; double-click the column-header border to AutoFit.
 
 ### 1.3 Navigation shortcuts
 
@@ -142,7 +162,8 @@ If a date shows as `45672`, press `Ctrl+1`, choose **Date**, and select `yyyy-mm
 
 ### 1.4 Relative, absolute, and structured references
 
-**When you need this:** You need to calculate each row's revenue but keep a fixed tax or commission rate.
+> [!NOTE]
+> **When you need this:** You need to calculate each row's revenue but keep a fixed tax or commission rate.
 
 Assume `B2` contains Units (`3`) and `F1` contains a fixed 10% commission (`10%`).
 
@@ -156,11 +177,13 @@ Assume `B2` contains Units (`3`) and `F1` contains a fixed 10% commission (`10%`
 
 Press `F4` while a cell reference is selected to cycle `$F$1`, `F$1`, `$F1`, and `F1`.
 
-**Common beginner mistake & fix:** Using `=B2*F1` for a fixed rate makes the rate move to `F2`, `F3`, and so on. Add `$` around both the column and row: `=B2*$F$1`.
+> [!WARNING]
+> **Common beginner mistake & fix:** Using `=B2*F1` for a fixed rate makes the rate move to `F2`, `F3`, and so on. Add `$` around both the column and row: `=B2*$F$1`.
 
 ### 1.5 Fill handle and Paste Special
 
-**When you need this:** You need to copy a formula or pattern through 10 rows without rebuilding it.
+> [!NOTE]
+> **When you need this:** You need to copy a formula or pattern through 10 rows without rebuilding it.
 
 - Hover over the green square at the bottom-right of a selected cell until the pointer becomes a thin black `+`.
 - Double-click to fill down alongside adjacent populated data.
@@ -201,11 +224,14 @@ For larger reports, use:
 
 </details>
 
-## Lesson 2: Excel Tables and structured references
+---
+
+## 📋 Lesson 2: Excel Tables and structured references
 
 ### 2.1 Create and name the Sales Table
 
-**When you need this:** You maintain a monthly sales workbook and need totals to update automatically when next month's rows are added.
+> [!NOTE]
+> **When you need this:** You maintain a monthly sales workbook and need totals to update automatically when next month's rows are added.
 
 **What happens visually**
 
@@ -248,7 +274,8 @@ Table[#All]               = headers, data, and totals
 
 **How Excel builds it:** Start `=` and click a Table column or cell. Excel often inserts `[@Amount]` or `Sales[Amount]` automatically. You may edit the generated text, but the readable Table name and brackets describe the exact field.
 
-**Common beginner mistake & fix:** Typing `=[@Units]*[@UnitPrice]` after clicking outside the Table may produce invalid names. Place or generate the formula inside `Sales` so `[@...]` has a Table context.
+> [!WARNING]
+> **Common beginner mistake & fix:** Typing `=[@Units]*[@UnitPrice]` after clicking outside the Table may produce invalid names. Place or generate the formula inside `Sales` so `[@...]` has a Table context.
 
 ### 2.3 Relative vs absolute vs structured
 
@@ -267,7 +294,8 @@ Table[#All]               = headers, data, and totals
 
 ### 2.4 Built-in Table superpowers
 
-**Workplace scenario:** Leaders filter to East and expect all visible totals to update. Add a **Total Row** through **Table Design > Total Row** (`Ctrl+Shift+T` in supported Excel versions). In the Amount Total Row:
+> [!NOTE]
+> **Workplace scenario:** Leaders filter to East and expect all visible totals to update. Add a **Total Row** through **Table Design > Total Row** (`Ctrl+Shift+T` in supported Excel versions). In the Amount Total Row:
 
 ```excel
 =SUBTOTAL(109,Sales[Amount])
@@ -294,11 +322,14 @@ Table[#All]               = headers, data, and totals
 
 </details>
 
-## Lesson 3: Totals and conditional totals
+---
+
+## 🧮 Lesson 3: Totals and conditional totals
 
 ### 3.1 SUM: the whole-book total
 
-**When you need this:** Finance asks for total sales across every order.
+> [!NOTE]
+> **When you need this:** Finance asks for total sales across every order.
 
 Plain-English syntax:
 
@@ -313,11 +344,13 @@ Plain-English syntax:
 
 This returns **$2,185**. It excludes the header and uses all 10 data rows.
 
-**Common beginner mistake & fix:** Do not add a fixed range such as `I2:I11` if rows will be appended. Use `Sales[Amount]`; the formula grows with the Table.
+> [!WARNING]
+> **Common beginner mistake & fix:** Do not add a fixed range if rows will be appended. Use `Sales[Amount]`; the formula grows with the Table.
 
 ### 3.2 SUMIF and SUMIFS: revenue by conditions
 
-**When you need this:** “How much revenue came from East?”, “Which paid orders belong to East?”, or “What did Asha sell in January?”
+> [!NOTE]
+> **When you need this:** “How much revenue came from East?”, “Which paid orders belong to East?”, or “What did Asha sell in January?”
 
 Plain-English syntax:
 
@@ -357,11 +390,13 @@ This returns **$720**. For a reusable report, place `East` in `C14` and `Paid` i
 
 Remove the accidental leading space in `"<"` when typing: `"<"&DATE(...)`. Asha's January rows are SO-101 `$240` and SO-102 `$300`, plus SO-108 is February, so Asha's January total is **$540**.
 
-**Common beginner mistake & fix:** Text conditions must be quoted: `"East"` and `"Paid"`. A formula that uses `East` without quotes treats it as an undefined name. Date criteria use `">="&DATE(2025,1,1)` and `"<"&DATE(2025,2,1)` so the boundaries remain numeric dates.
+> [!WARNING]
+> **Common beginner mistake & fix:** Text conditions must be quoted: `"East"` and `"Paid"`. A formula that uses `East` without quotes treats it as an undefined name. Date criteria use `">="&DATE(2025,1,1)` and `"<"&DATE(2025,2,1)` so the boundaries remain numeric dates.
 
 ### 3.3 COUNTIF and COUNTIFS
 
-**When you need this:** Operations asks how many rows are Open or how many East/Paid orders exist.
+> [!NOTE]
+> **When you need this:** Operations asks how many rows are Open or how many East/Paid orders exist.
 
 ```excel
 =COUNTIF(Sales[Status],"Open")
@@ -378,11 +413,13 @@ Plain-English:
 
 These return **3 Open orders**, **3 East/Paid orders** (SO-101, SO-102, SO-108), and **10 OrderIDs**. Use `COUNT` only for numeric values; use `COUNTA` for populated text or mixed fields.
 
-**Common beginner mistake & fix:** `COUNT(Sales[OrderID])` returns `0` because OrderIDs are text. Use `COUNTA(Sales[OrderID])` to count records.
+> [!WARNING]
+> **Common beginner mistake & fix:** `COUNT(Sales[OrderID])` returns `0` because OrderIDs are text. Use `COUNTA(Sales[OrderID])` to count records.
 
 ### 3.4 AVERAGEIFS
 
-**When you need this:** Leadership asks for the average paid order by region or average order in a month.
+> [!NOTE]
+> **When you need this:** Leadership asks for the average paid order by region or average order in a month.
 
 ```excel
 =AVERAGEIFS(Sales[Amount],Sales[Region],"West",Sales[Status],"Paid")
@@ -390,9 +427,10 @@ These return **3 Open orders**, **3 East/Paid orders** (SO-101, SO-102, SO-108),
 =AVERAGEIFS(Sales[Amount],Sales[OrderDate],">="&DATE(2025,2,1),Sales[OrderDate],"<"&DATE(2025,3,1))
 ```
 
-Again, remove the leading space before `<` in real formulas. West/Paid orders are `$300` (SO-106) and `$160` (SO-109 is On Hold), so the result is **$300** because SO-109 is excluded. East's average is **$235**: East revenue `$940` / 4 orders. February average is `$253.75`: `$1,015` / 4 orders.
+Again, remove the leading space before `<` in real formulas. West orders are $90 (SO-103, Open), $300 (SO-106, Paid), and $160 (SO-109, On Hold). Since only SO-106 is Paid, the result is **$300**. East's average is **$235**: East revenue `$940` / 4 orders. February average is `$253.75`: `$1,015` / 4 orders.
 
-**Common beginner mistake & fix:** `AVERAGEIFS` has no matches if a status or region is misspelled. Confirm the exact text in `Sales` and use a filter or `UNIQUE` to list valid values.
+> [!WARNING]
+> **Common beginner mistake & fix:** `AVERAGEIFS` has no matches if a status or region is misspelled. Confirm the exact text in `Sales` and use a filter or `UNIQUE` to list valid values.
 
 ### 3.5 Jan vs Feb and exact date windows
 
@@ -408,7 +446,8 @@ The less-than boundary keeps February 1 out of January and March 1 out of Februa
 
 ### 3.6 SUMPRODUCT: calculate even with no Amount column
 
-**When you need this:** A raw export contains only `Units` and `UnitPrice`. It has no pre-calculated `Amount` column, but the report must calculate East revenue.
+> [!NOTE]
+> **When you need this:** A raw export contains only `Units` and `UnitPrice`. It has no pre-calculated `Amount` column, but the report must calculate East revenue.
 
 Plain-English syntax:
 
@@ -422,7 +461,8 @@ Plain-English syntax:
 
 `--(Sales[Region]="East")` converts matching rows to `1` and all other rows to `0`. The result is **$940**.
 
-**Common beginner mistake & fix:** Use commas to keep arrays independent. Do not write `SUMPRODUCT((Sales[Region]="East")*Sales[Units]*Sales[UnitPrice])` when the export has text in a numeric array. The double unary first makes the condition numeric and avoids many text/array errors.
+> [!WARNING]
+> **Common beginner mistake & fix:** Use commas to keep arrays independent. Do not write `SUMPRODUCT((Sales[Region]="East")*Sales[Units]*Sales[UnitPrice])` when the export has text in a numeric array. The double unary first makes the condition numeric and avoids many text/array errors.
 
 ### Try It Yourself — Lesson 3
 
@@ -434,16 +474,19 @@ Plain-English syntax:
 <summary>Click to see answer &amp; explanation</summary>
 
 1. `=SUMIF(Sales[Region],"North",Sales[Amount])` returns `$695`.
-2. `=COUNTIFS(Sales[Region],"West",Sales[Status],"Open")` returns `1` (SO-110).
+2. `=COUNTIFS(Sales[Region],"West",Sales[Status],"Open")` returns `1` (SO-103).
 3. `=SUMIFS(Sales[Amount],Sales[Status],"Paid",Sales[OrderDate],">="&DATE(2025,2,1),Sales[OrderDate],"<"&DATE(2025,3,1))` returns `$810`; February Paid rows are SO-106 `$300`, SO-107 `$330`, and SO-108 `$180`, totaling `$810`.
 
 </details>
 
-## Lesson 4: Logic and error-safe formulas
+---
+
+## 🧠 Lesson 4: Logic and error-safe formulas
 
 ### 4.1 Basic IF: status into a follow-up label
 
-**When you need this:** A sales manager wants every row marked `Paid` or `Follow Up Needed`.
+> [!NOTE]
+> **When you need this:** A sales manager wants every row marked `Paid` or `Follow Up Needed`.
 
 Plain-English syntax:
 
@@ -457,11 +500,13 @@ Plain-English syntax:
 
 It reads, “If this row's Status is Paid, display Paid; otherwise display Follow Up Needed.” SO-101 is **Paid**; SO-103 is **Follow Up Needed**.
 
-**Common beginner mistake & fix:** Forgetting quotes around text conditions. Use `[@Status]="Paid"`, not `[@Status]=Paid`.
+> [!WARNING]
+> **Common beginner mistake & fix:** Forgetting quotes around text conditions. Use `[@Status]="Paid"`, not `[@Status]=Paid`.
 
 ### 4.2 IF with AND/OR
 
-**When you need this:** Only East and Open orders need immediate action. Other regions or paid orders do not.
+> [!NOTE]
+> **When you need this:** Only East and Open orders need immediate action. Other regions or paid orders do not.
 
 ```excel
 =IF(AND([@Region]="East",[@Status]="Open"),
@@ -473,11 +518,13 @@ It reads, “If this row's Status is Paid, display Paid; otherwise display Follo
 
 The AND formula returns **Priority Follow-Up** only for East + Open. The OR formula returns Review if either condition is true.
 
-**Common beginner mistake & fix:** `AND` and `OR` evaluate arguments; they do not contain separate comma-free blocks. Keep each test in the function and use separate quoted output labels.
+> [!WARNING]
+> **Common beginner mistake & fix:** `AND` and `OR` evaluate arguments; they do not contain separate comma-free blocks. Keep each test in the function and use separate quoted output labels.
 
 ### 4.3 IFS: three order-size tiers
 
-**When you need this:** Sales operations wants High, Medium, or Low order labels in one readable rule.
+> [!NOTE]
+> **When you need this:** Sales operations wants High, Medium, or Low order labels in one readable rule.
 
 ```excel
 =IFS([@Amount]>=300,"High",
@@ -487,7 +534,8 @@ The AND formula returns **Priority Follow-Up** only for East + Open. The OR form
 
 IFS checks rules in order. SO-101 `$240` is **Medium**; SO-102 `$300` is **High**; SO-110 `$45` is **Low**.
 
-**Common beginner mistake & fix:** IFS requires a default rule at the end. `TRUE,"Low"` catches every row that failed earlier conditions.
+> [!WARNING]
+> **Common beginner mistake & fix:** IFS requires a default rule at the end. `TRUE,"Low"` catches every row that failed earlier conditions.
 
 ### 4.4 Gross profit and gross margin
 
@@ -508,7 +556,8 @@ The LET formula names Gross Profit once and then evaluates whether it is negativ
 
 ### 4.5 Before/after: divide-by-zero
 
-**When you need this:** Summary has an actual value and a target. A missing target should produce a readable label instead of `#DIV/0!`.
+> [!NOTE]
+> **When you need this:** Summary has an actual value and a target. A missing target should produce a readable label instead of `#DIV/0!`.
 
 | Actual | Target | Unsafe formula | Unsafe result | Safe formula | Safe result |
 |---:|---:|---|---|---|---|
@@ -527,7 +576,8 @@ Use `IFERROR` for a final fallback:
 =IFERROR([@GrossProfit]/[@Amount],"No Sales")
 ```
 
-**Common beginner mistake & fix:** `IFERROR` hides the wrong underlying issue. In a missing Target case, use `IF(D2=0,...)`. Use `IFERROR` only when the fallback is deliberately allowed.
+> [!WARNING]
+> **Common beginner mistake & fix:** `IFERROR` hides the wrong underlying issue. In a missing Target case, use `IF(D2=0,...)`. Use `IFERROR` only when the fallback is deliberately allowed.
 
 ### 4.6 MAXIFS and recent order
 
@@ -537,7 +587,8 @@ Use `IFERROR` for a final fallback:
 
 This returns `2025-02-14`, SO-108, the latest Asha order.
 
-**Common beginner mistake & fix:** MAXIFS without a valid criterion column returns `0` or a wrong date type. Confirm `Sales[OrderDate]` contains real Excel dates, not text.
+> [!WARNING]
+> **Common beginner mistake & fix:** MAXIFS without a valid criterion column returns `0` or a wrong date type. Confirm `Sales[OrderDate]` contains real Excel dates, not text.
 
 ### Try It Yourself — Lesson 4
 
@@ -554,11 +605,14 @@ This returns `2025-02-14`, SO-108, the latest Asha order.
 
 </details>
 
-## Lesson 5: Lookups and mappings
+---
+
+## 🔍 Lesson 5: Lookups and mappings
 
 ### 5.1 XLOOKUP: connect every Sales product to Products
 
-**When you need this:** A Sales row contains P-101 but Finance needs the Category and StandardCost. Instead of copying those values into every row, XLOOKUP reads the `Products` lookup table.
+> [!NOTE]
+> **When you need this:** A Sales row contains P-101 but Finance needs the Category and StandardCost. Instead of copying those values into every row, XLOOKUP reads the `Products` lookup table.
 
 Plain-English syntax:
 
@@ -567,6 +621,14 @@ Plain-English syntax:
           lookup_column_in_Products,
           result_column_to_return,
           fallback_if_not_found )
+```
+
+```text
+Sales[ProductID]       Products[ProductID]       Products[Category]
+P-101 ───────────────> P-101 ──────────────────> Lighting
+P-102 ───────────────> P-102 ──────────────────> Furniture
+P-103 ───────────────> P-103 ──────────────────> Accessories
+P-104 ───────────────> P-104 ──────────────────> Ergonomics
 ```
 
 **Step-by-step for P-101**
@@ -583,6 +645,25 @@ Plain-English syntax:
 
 The first formula returns **Lighting** for P-101. The second returns **$50**. P-102 returns Furniture and $190; P-103 returns Accessories and $25.
 
+**Multi-column return (two spill cells):**
+
+```excel
+=XLOOKUP([@ProductID],
+         Products[ProductID],
+         Products[[Category]:[StandardCost]],
+         "Unmapped")
+```
+
+This returns both `Lighting` and `$50` beside each other for P-101. One formula can spill across the Category and StandardCost columns.
+
+**Leftward lookup — return a value to the left**
+
+```excel
+=XLOOKUP("Desk Lamp",Products[Product],Products[ProductID],"Unmapped")
+```
+
+This looks up `"Desk Lamp"` in `Products[Product]` and returns `P-101`, which is physically to the left. `XLOOKUP` does not require rearranging columns, unlike `VLOOKUP`.
+
 **Invalid ID example**
 
 Enter P-999 in a test Sales row:
@@ -593,11 +674,13 @@ Enter P-999 in a test Sales row:
 
 The fourth argument prevents `#N/A` and returns `Unmapped`.
 
-**Common beginner mistake & fix:** P-999 is a mismatched or missing key, not a formula problem. First check data types and trim invisible spaces. If text values do not match, use `TRIM` or standardize the key; then verify that XLOOKUP's lookup and return columns use the same Table row boundaries.
+> [!WARNING]
+> **Common beginner mistake & fix:** P-999 is a mismatched or missing key, not a formula problem. First check data types and trim invisible spaces. If text values do not match, use `TRIM` or standardize the key; then verify that XLOOKUP's lookup and return columns use the same Table row boundaries.
 
 ### 5.2 INDEX + MATCH for older Excel
 
-**When you need this:** A company workbook does not support XLOOKUP.
+> [!NOTE]
+> **When you need this:** A company workbook does not support XLOOKUP.
 
 ```excel
 =INDEX(Products[Category],
@@ -611,13 +694,25 @@ MATCH = “which position in Products[ProductID] is P-101?”
 INDEX = “return the Category from that position”
 ```
 
+```text
+MATCH([@ProductID], Products[ProductID], 0)
+                    |
+                    v
+        Row Position 1
+                    |
+                    v
+INDEX(Products[Category], 1) -> "Lighting"
+```
+
 For P-101, MATCH returns position `1` because `Products[ProductID]` contains four data rows and excludes the M1:P1 header. INDEX returns **Lighting**.
 
-**Common beginner mistake & fix:** Do not use `1` in `MATCH` unless you want an approximate match. Use `0` for exact text matches.
+> [!WARNING]
+> **Common beginner mistake & fix:** Do not use `1` in `MATCH` unless you want an approximate match. Use `0` for exact text matches.
 
 ### 5.3 VLOOKUP: practical legacy note
 
-**When you need this:** You inspect an older workbook and see `VLOOKUP`.
+> [!NOTE]
+> **When you need this:** You inspect an older workbook and see `VLOOKUP`.
 
 The exact lookup from P-101 Category would be:
 
@@ -643,7 +738,8 @@ Prefer XLOOKUP for new formulas. Use INDEX + MATCH or VLOOKUP only when the exis
 
 Use SWITCH for exact text matches. P-101's Category is better looked up with XLOOKUP because the source is a Table.
 
-**Common beginner mistake & fix:** SWITCH is exact and case-insensitive for text in the common Excel implementation. Add `"Other"` as the final fallback.
+> [!WARNING]
+> **Common beginner mistake & fix:** SWITCH is exact and case-insensitive for text in the common Excel implementation. Add `"Other"` as the final fallback.
 
 ### Try It Yourself — Lesson 5
 
@@ -660,11 +756,14 @@ Use SWITCH for exact text matches. P-101's Category is better looked up with XLO
 
 </details>
 
-## Lesson 6: Text and date functions
+---
+
+## 📅 Lesson 6: Text and date functions
 
 ### 6.1 Clean names with TRIM and PROPER
 
-**When you need this:** A CSV export contains `"  asha  "` but Finance needs a clean name for a report.
+> [!NOTE]
+> **When you need this:** A CSV export contains `"  asha  "` but Finance needs a clean name for a report.
 
 ```excel
 =TRIM("  asha  ")
@@ -681,11 +780,13 @@ PROPER = capitalize the first letter of each word
 
 `TRIM("  asha  ")` returns `asha`; `PROPER(TRIM("  asha  "))` returns `Asha`.
 
-**Common beginner mistake & fix:** Cleaning only once does not fix source names in place. Add helper columns or Power Query steps so the clean result is reproducible. For existing text, Flash Fill (`Ctrl+E`) can preview the pattern, but formula/Power Query logic is easier to refresh.
+> [!WARNING]
+> **Common beginner mistake & fix:** Cleaning only once does not fix source names in place. Add helper columns or Power Query steps so the clean result is reproducible. For existing text, Flash Fill (`Ctrl+E`) can preview the pattern, but formula/Power Query logic is easier to refresh.
 
 ### 6.2 LEFT, MID, RIGHT, and FIND
 
-**When you need this:** A CSV combines fields as `SO-101-EAST`, but you need the OrderID and region separately.
+> [!NOTE]
+> **When you need this:** A CSV combines fields as `SO-101-EAST`, but you need the OrderID and region separately.
 
 First isolate the separator:
 
@@ -713,11 +814,13 @@ Use the current Sales row:
 
 For SO-101, these return `SO`, `101`, and `101`.
 
-**Common beginner mistake & fix:** Counting the position from 0 instead of 1. Excel positions start at 1, so the hyphen in `SO-101` is character 3. Add `FIND(...)+1` when MID should begin after the delimiter.
+> [!WARNING]
+> **Common beginner mistake & fix:** Counting the position from 0 instead of 1. Excel positions start at 1, so the hyphen in `SO-101` is character 3. Add `FIND(...)+1` when MID should begin after the delimiter.
 
 ### 6.3 NUMBERVALUE: remove currency and text noise
 
-**When you need this:** A CSV imports `$240.00` as text, but the report must sum it.
+> [!NOTE]
+> **When you need this:** A CSV imports `$240.00` as text, but the report must sum it.
 
 ```excel
 =NUMBERVALUE(SUBSTITUTE("$240.00","$",""),".",",")
@@ -726,7 +829,8 @@ For SO-101, these return `SO`, `101`, and `101`.
 
 With decimal separator `.` and thousands separator `,`, the formulas return `240` and `1250.5`. Use `NUMBERVALUE("€240,00",",",".")` for a different locale pattern.
 
-**Common beginner mistake & fix:** Do not use `VALUE("$240.00")` with the currency symbol; it returns `#VALUE!`. Use `NUMBERVALUE` to specify separators, or remove the symbol first with `SUBSTITUTE`.
+> [!WARNING]
+> **Common beginner mistake & fix:** Do not use `VALUE("$240.00")` with the currency symbol; it returns `#VALUE!`. Use `NUMBERVALUE` to specify separators, or remove the symbol first with `SUBSTITUTE`.
 
 ### 6.4 Text dates and Flash Fill
 
@@ -738,7 +842,8 @@ For text `20250105`, use **Data > Text to Columns**, choose **Date: YMD**, and v
 
 ### 6.5 Calendar math on Sales dates
 
-**When you need this:** Accounts Receivable needs a 30-day invoice due date, Operations needs a 5-business-day SLA, and Reporting needs the month-end cutoff.
+> [!NOTE]
+> **When you need this:** Accounts Receivable needs a 30-day invoice due date, Operations needs a 5-business-day SLA, and Reporting needs the month-end cutoff.
 
 ```excel
 =[@OrderDate]+30
@@ -764,7 +869,8 @@ For SO-101 dated January 5, 2025:
 | `=WORKDAY([@OrderDate],5,Holidays[Date])` | 5 working days later, excluding the holiday list |
 | `=EOMONTH([@OrderDate],0)` | January 31, 2025 |
 
-**Common beginner mistake & fix:** `WORKDAY` returns a serial date if the column is not formatted. Press `Ctrl+1` and apply a Date format.
+> [!WARNING]
+> **Common beginner mistake & fix:** `WORKDAY` returns a serial date if the column is not formatted. Press `Ctrl+1` and apply a Date format.
 
 ### Try It Yourself — Lesson 6
 
@@ -781,13 +887,16 @@ For SO-101 dated January 5, 2025:
 
 </details>
 
-## Lesson 7: Dynamic arrays and modern formulas
+---
+
+## ⚡ Lesson 7: Dynamic arrays and modern formulas
 
 These functions require Microsoft 365 or a compatible Excel release.
 
 ### 7.1 FILTER: build an East/Paid view
 
-**When you need this:** Finance asks for every East/Paid row without creating a separate worksheet or copying cells.
+> [!NOTE]
+> **When you need this:** Finance asks for every East/Paid row without creating a separate worksheet or copying cells.
 
 Plain-English syntax:
 
@@ -803,11 +912,13 @@ Plain-English syntax:
 
 The formula returns SO-101, SO-102, and SO-108. The multiplication is the same logic as an AND condition. The blue spill border shows how many cells the result occupies.
 
-**Common beginner mistake & fix:** If the result is `#SPILL!`, clear every blocked cell in the spill area and confirm a table/chart does not occupy it. Keep the top-left formula cell unchanged.
+> [!WARNING]
+> **Common beginner mistake & fix:** If the result is `#SPILL!`, clear every blocked cell in the spill area and confirm a table/chart does not occupy it. Keep the top-left formula cell unchanged.
 
 ### 7.2 UNIQUE and SORT
 
-**When you need this:** An executive wants the distinct regions or products in a dropdown, dashboard, or report.
+> [!NOTE]
+> **When you need this:** An executive wants the distinct regions or products in a dropdown, dashboard, or report.
 
 ```excel
 =SORT(UNIQUE(Sales[Region]))
@@ -824,11 +935,13 @@ SORT   = order the remaining values
 
 Unique regions are East, North, West. The sorted result is East, North, West. Unique products are Desk Lamp, Office Chair, USB-C Hub, Monitor Stand.
 
-**Common beginner mistake & fix:** A list shows as `East|North|West` in another app if a formula spilled horizontally. Use a single spill column and keep it empty below.
+> [!WARNING]
+> **Common beginner mistake & fix:** A list shows as `East|North|West` in another app if a formula spilled horizontally. Use a single spill column and keep it empty below.
 
 ### 7.3 Live Open Orders Action List
 
-**When you need this:** Operations needs an instant view of open orders, highest Amount first, that updates when Status changes.
+> [!NOTE]
+> **When you need this:** Operations needs an instant view of open orders, highest Amount first, that updates when Status changes.
 
 ```excel
 =SORT(FILTER(Sales[#Data],
@@ -853,7 +966,8 @@ To avoid fragile column numbers, use SORTBY:
         -1)
 ```
 
-**Common beginner mistake & fix:** `#SPILL!` means the formula is valid but its output is blocked. Clear an existing value below or to the right, or move the formula to a blank area. Also remove merged cells near the spill border.
+> [!WARNING]
+> **Common beginner mistake & fix:** `#SPILL!` means the formula is valid but its output is blocked. Clear an existing value below or to the right, or move the formula to a blank area. Also remove merged cells near the spill border.
 
 ### 7.4 SORTBY: sort Table data without positions
 
@@ -863,7 +977,8 @@ To avoid fragile column numbers, use SORTBY:
 
 This sorts full Sales rows by Amount descending without relying on a column position. Its first row is SO-107 `$330` if the full Table is sorted by Amount; the three highest are `$330`, `$320`, and `$300` (two `$300` orders).
 
-**Common beginner mistake & fix:** The sort key and result array must have the same number of rows. `SORTBY(Sales[#Data],Products[Category],-1)` is invalid because Products has four rows and Sales has ten.
+> [!WARNING]
+> **Common beginner mistake & fix:** The sort key and result array must have the same number of rows. `SORTBY(Sales[#Data],Products[Category],-1)` is invalid because Products has four rows and Sales has ten.
 
 ### Try It Yourself — Lesson 7
 
@@ -880,11 +995,14 @@ This sorts full Sales rows by Amount descending without relying on a column posi
 
 </details>
 
-## Lesson 8: Data workflows
+---
+
+## 🧹 Lesson 8: Data workflows
 
 ### 8.1 Clean and standardize a delivered export
 
-**When you need this:** A regional file arrives, but fields may contain spaces, text dates, text numbers, or duplicate OrderIDs.
+> [!NOTE]
+> **When you need this:** A regional file arrives, but fields may contain spaces, text dates, text numbers, or duplicate OrderIDs.
 
 Use a repeatable sequence:
 
@@ -908,11 +1026,13 @@ This formula checks whether the current OrderID appears more than once in `Sales
 4. Apply a red fill.
 5. Test with a copied temporary row, then remove it and reconcile.
 
-**Common beginner mistake & fix:** Formatting the wrong range only highlights headers or blanks. Keep the key column on `A` and use the formula relative to the top-left selected cell.
+> [!WARNING]
+> **Common beginner mistake & fix:** Formatting the wrong range only highlights headers or blanks. Keep the key column on `A` and use the formula relative to the top-left selected cell.
 
 ### 8.3 Flash Fill and Text to Columns
 
-**When you need this:** A CSV includes names or dates that need quick visual cleanup.
+> [!NOTE]
+> **When you need this:** A CSV includes names or dates that need quick visual cleanup.
 
 For names, enter the intended split and press `Ctrl+E`. For `YYYYMMDD`, use **Data > Text to Columns** and choose **Date: YMD**.
 
@@ -926,14 +1046,16 @@ If `[@AmountText]` is `"$240.00"`, the result is `240`.
 
 ### 8.4 Remove duplicates safely
 
-**When you need this:** An integration retry adds duplicate orders.
+> [!NOTE]
+> **When you need this:** An integration retry adds duplicate orders.
 
 1. Define the business key. In the canonical dataset, `OrderID` is the key.
 2. Keep a source copy.
 3. Use **Data > Remove Duplicates** and select `OrderID`.
 4. Verify 10 rows and `$2,185`.
 
-**Common beginner mistake & fix:** Removing duplicates before defining the key can delete legitimate different records that happen to share a Product or Region. Remove only exact duplicate OrderIDs.
+> [!WARNING]
+> **Common beginner mistake & fix:** Removing duplicates before defining the key can delete legitimate different records that happen to share a Product or Region. Remove only exact duplicate OrderIDs.
 
 ### Try It Yourself — Lesson 8
 
@@ -950,11 +1072,14 @@ If `[@AmountText]` is `"$240.00"`, the result is `240`.
 
 </details>
 
-## Lesson 9: PivotTables
+---
+
+## 📊 Lesson 9: PivotTables
 
 ### 9.1 Build a base PivotTable
 
-**When you need this:** A meeting requires a trusted summary that can be re-sliced without rewriting formulas.
+> [!NOTE]
+> **When you need this:** A meeting requires a trusted summary that can be re-sliced without rewriting formulas.
 
 1. Select a cell in `Sales`.
 2. Choose **Insert > PivotTable > New Worksheet**.
@@ -963,11 +1088,13 @@ If `[@AmountText]` is `"$240.00"`, the result is `240`.
 5. Set Value Fields to `Sum of Amount` unless you explicitly need Count or Average.
 6. Add a slicer for `Status` and a timeline for `OrderDate`.
 
-**Common beginner mistake & fix:** Count appears instead of Sum. Click the Amount Values field and choose **Value Field Settings > Sum**.
+> [!WARNING]
+> **Common beginner mistake & fix:** Count appears instead of Sum. Click the Amount Values field and choose **Value Field Settings > Sum**.
 
 ### 9.2 View 1: Revenue by Region and Month
 
-**Workplace scenario:** Finance asks for monthly revenue by region.
+> [!NOTE]
+> **Workplace scenario:** Finance asks for monthly revenue by region.
 
 1. Place `Region` in Rows.
 2. Place `OrderDate` in Columns.
@@ -989,7 +1116,8 @@ Verify:
 
 ### 9.3 View 2: Rep leaderboard with percent of grand total
 
-**Workplace scenario:** Sales leadership wants a ranked rep view and each rep's share.
+> [!NOTE]
+> **Workplace scenario:** Sales leadership wants a ranked rep view and each rep's share.
 
 1. Place `Rep` in Rows.
 2. Place `Amount` twice in Values.
@@ -1007,11 +1135,13 @@ Verify:
 
 Check Asha: SO-101 $240 + SO-102 $300 + SO-108 $180 = **$720**.
 
-**Common beginner mistake & fix:** `% of Grand Total` is a display mode, not a second currency result. Keep a separate revenue total and a percentage column.
+> [!WARNING]
+> **Common beginner mistake & fix:** `% of Grand Total` is a display mode, not a second currency result. Keep a separate revenue total and a percentage column.
 
 ### 9.4 View 3: Product Mix
 
-**Workplace scenario:** Category and Product leaders want to see which products contribute the most revenue.
+> [!NOTE]
+> **Workplace scenario:** Category and Product leaders want to see which products contribute the most revenue.
 
 1. Place `Product` in Rows.
 2. Place `Amount` in Values and set `Sum`.
@@ -1020,9 +1150,9 @@ Check Asha: SO-101 $240 + SO-102 $300 + SO-108 $180 = **$720**.
 
 | Product | Category | Revenue |
 |---|---|---:|
+| Desk Lamp | Lighting | $720 |
 | Office Chair | Furniture | $600 |
 | Monitor Stand | Ergonomics | $550 |
-| Desk Lamp | Lighting | $720 |
 | USB-C Hub | Accessories | $315 |
 
 The category mapping comes from the `Products` lookup table, but the PivotTable directly uses the Sales Product column in the canonical workbook.
@@ -1031,7 +1161,8 @@ The category mapping comes from the `Products` lookup table, but the PivotTable 
 
 Choose **PivotTable Analyze > Insert Slicer > Status** and **Insert Timeline > OrderDate**. Use **Slicer Tools > Report Connections** and select every PivotTable that should respond.
 
-**Common beginner mistake & fix:** A slicer appears to change only one PivotTable. Open Report Connections and select each related PivotTable.
+> [!WARNING]
+> **Common beginner mistake & fix:** A slicer appears to change only one PivotTable. Open Report Connections and select each related PivotTable.
 
 ### Try It Yourself — Lesson 9
 
@@ -1048,11 +1179,21 @@ Choose **PivotTable Analyze > Insert Slicer > Status** and **Insert Timeline > O
 
 </details>
 
-## Lesson 10: Power Query, dashboards, and automation
+---
+
+## 🚀 Lesson 10: Power Query, dashboards, and automation
 
 ### 10.1 Why Power Query beats copy-pasting
 
-**When you need this:** Next month, a new file named `March_Sales.csv` arrives with the same or additional rows.
+> [!NOTE]
+> **When you need this:** Next month, a new file named `March_Sales.csv` arrives with the same or additional rows.
+
+```text
+Raw CSV -> Trim & Type -> Merge Products -> 1-Click Refresh
+   |             |              |                 |
+ March file   clean text     add Category      repeat all steps
+              & dates        & StandardCost    without copy/paste
+```
 
 Manual copy-pasting is risky because it does not repeat trimming, type changes, joins, and total checks consistently. Power Query records those transformations as steps. The next month, the workflow is:
 
@@ -1064,7 +1205,8 @@ Manual copy-pasting is risky because it does not repeat trimming, type changes, 
 
 This is the **1-click Refresh** model. It is also safer because one refresh can preserve logic, but the source must still match the expected headers.
 
-**Common beginner mistake & fix:** Pointing the query to the wrong folder or a renamed file. Use a stable folder and file name pattern, and confirm headers before refresh.
+> [!WARNING]
+> **Common beginner mistake & fix:** Pointing the query to the wrong folder or a renamed file. Use a stable folder and file name pattern, and confirm headers before refresh.
 
 ### 10.2 Power Query recipe 1: clean Sales
 
@@ -1075,11 +1217,13 @@ This is the **1-click Refresh** model. It is also safer because one refresh can 
 5. Choose **Close & Load** to a new worksheet or connection-only staging query.
 6. Refresh and reconcile the loaded result to 10 rows and `$2,185`.
 
-**Common beginner mistake & fix:** A text date or a text number remains a text field after load. Set the type in Power Query before Close & Load and preview unexpected `Error` cells.
+> [!WARNING]
+> **Common beginner mistake & fix:** A text date or a text number remains a text field after load. Set the type in Power Query before Close & Load and preview unexpected `Error` cells.
 
 ### 10.3 Power Query recipe 2: merge Products
 
-**When you need this:** Sales needs Category and StandardCost without a manual VLOOKUP copy.
+> [!NOTE]
+> **When you need this:** Sales needs Category and StandardCost without a manual VLOOKUP copy.
 
 1. Create queries for `Sales` and `Products`.
 2. In `Sales`, choose **Home > Merge Queries**.
@@ -1094,7 +1238,8 @@ This is the **1-click Refresh** model. It is also safer because one refresh can 
 
 7. Keep unmatched rows visible and investigate `P-999` rather than silently loading only matched rows.
 
-**Common beginner mistake & fix:** A P-999 unmatched key appears `null` after the join. Preserve and investigate unmatched rows before loading.
+> [!WARNING]
+> **Common beginner mistake & fix:** A P-999 unmatched key appears `null` after the join. Preserve and investigate unmatched rows before loading.
 
 ### 10.4 Power Query recipe 3: unpivot Targets
 
@@ -1110,7 +1255,8 @@ The long shape works more reliably with PivotTables and charts.
 
 ### 10.5 Executive dashboard design
 
-**When you need this:** Executives need a one-page summary with current KPIs and filters.
+> [!NOTE]
+> **When you need this:** Executives need a one-page summary with current KPIs and filters.
 
 Create one 1-page dashboard using PivotTables and controlled cells:
 
@@ -1169,7 +1315,8 @@ RefreshFailed:
 End Sub
 ```
 
-**Common beginner mistake & fix:** A VBA call finishing does not prove every connector loaded successfully. Check refresh status, row counts, and totals.
+> [!WARNING]
+> **Common beginner mistake & fix:** A VBA call finishing does not prove every connector loaded successfully. Check refresh status, row counts, and totals.
 
 ### Try It Yourself — Lesson 10
 
@@ -1186,7 +1333,9 @@ End Sub
 
 </details>
 
-## Career roadmap
+---
+
+## 🗺️ Career Roadmap
 
 **Stage 1: Core Excel (this guide)** — Tables, formulas, PivotTables, Power Query, dashboards, and controls.
 
